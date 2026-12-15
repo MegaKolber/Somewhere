@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182e27"><title>Somewhere — Join</title><link rel="stylesheet" href="./style.css"></head>
+<body class="player-page">
+<main class="player-card">
+  <div class="eyebrow">SOMEWHERE / A LIVING WORLD</div>
+  <h1>Find your somewhere.</h1>
+  <p class="intro">A little world that grows with the people who visit it.</p>
+  <label for="name">Your name</label><input id="name" maxlength="24" placeholder="What should we call you?" autocomplete="nickname"/>
+  <label>Choose your color</label><div class="swatches" id="swatches"></div>
+  <button id="join">Join the world</button>
+  <p class="status" id="status">Local demo mode until the shared connection is configured.</p>
+  <div id="actions" hidden><h2>Make your mark</h2><p>Pick something to add. Watch the TV to see it arrive.</p>
+    <div class="action-grid"><button data-kind="tree">Plant a tree</button><button data-kind="house">Build a home</button><button data-kind="rock">Place a rock</button></div>
+    <p id="feedback" class="status"></p>
+  </div>
+  <a class="world-link" href="./world.html">Open the TV view ↗</a>
+</main>
+<script type="module" src="./player.js"></script>
+</body></html>
