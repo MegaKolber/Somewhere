@@ -7,10 +7,16 @@ export const riverX=z=>13+Math.sin(z*.13+SEED)*4+Math.sin(z*.045)*3;
 export const riverDistance=(x,z)=>Math.abs(x-riverX(z));
 export function height(x,z){const hills=.65*Math.sin(x*.17+1)*Math.cos(z*.15)+.45*Math.sin(z*.24+x*.08);const mountain=7*Math.exp(-((x+19)**2+(z-15)**2)/110)+Math.max(0,Math.sin(x*.035+z*.022)*Math.cos(z*.041)-.65)*12;const valley=Math.min(1,riverDistance(x,z)/3);return (hills+mountain+.7)*valley-.65*(1-valley);}
 export const catalog={
+ bench:{label:"Place a bench",size:1,provides:["rest"]},
+ fountain:{label:"Build a fountain",size:1,all:["tools"],provides:["gathering"]},
+ lamp:{label:"Install a lantern",size:1,all:["power"]},
+ garden:{label:"Plant a garden",size:1,provides:["garden"]},
+ observatory:{label:"Build an observatory",size:3,geo:"hill",all:["power","tools"]},
+ station:{label:"Build a railway station",size:3,all:["food","gathering"]},
  tree:{label:"Plant a tree",size:1,provides:["wood"]},
  rock:{label:"Place a rock",size:1,provides:["stone"]},
  house:{label:"Build a home",size:2,provides:["shelter"]},
- workshop:{label:"Build a workshop",size:2,all:["wood","stone"],provides:["tools"]},
+ workshop:{label:"Build a workshop",size:2,all:["wood"],provides:["tools"]},
  waterwheel:{label:"Build a waterwheel",size:3,geo:"river",all:["tools"],provides:["power"]},
  windmill:{label:"Build a windmill",size:3,geo:"hill",all:["tools"],provides:["power"]},
  diner:{label:"Build a diner",size:3,all:["shelter","tools"],any:["power"],provides:["food"]}
