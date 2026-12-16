@@ -2,8 +2,9 @@ import { firebaseConfig } from "./firebase.js";
 export const hasFirebase = !!(firebaseConfig?.apiKey && firebaseConfig?.databaseURL && firebaseConfig?.projectId && firebaseConfig?.appId);
 const KEY = "somewhere_demo_world_v1";
 const ROOM = "graduation";
-let db, auth, api;
-async function setup(){
+let db, auth, api, pending;
+async function setup(){if(!pending)pending=connect().catch(e=>{pending=null;throw e;});return pending; }
+async function connect(){
   if(!hasFirebase)return null;
   if(db)return {db,api};
   const appMod=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js");
@@ -26,4 +27,14 @@ export async function listenObjects(callback){
   const read=()=>callback(JSON.parse(localStorage.getItem(KEY)||"[]"));
   read();window.addEventListener("storage",read);const timer=setInterval(read,1200);
   return ()=>{window.removeEventListener("storage",read);clearInterval(timer);};
+}
+
+const CHARKEY=KEY+"_characters";
+export async function joinCharacter(c){
+ if(hasFirebase){const {db,api}=await setup();const ref=api.ref(db,`rooms/${ROOM}/characters/${auth.currentUser.uid}`);await api.set(ref,c);}
+ else{let id=localStorage.getItem(CHARKEY+"_id");if(!id){id=crypto.randomUUID();localStorage.setItem(CHARKEY+"_id",id);}const all=JSON.parse(localStorage.getItem(CHARKEY)||"{}");all[id]=c;localStorage.setItem(CHARKEY,JSON.stringify(all));}
+}
+export async function listenCharacters(callback){
+ if(hasFirebase){const {db,api}=await setup();return api.onValue(api.ref(db,`rooms/${ROOM}/characters`),snap=>callback(Object.entries(snap.val()||{}).map(([id,c])=>({...c,id}))),e=>console.warn(e));}
+ const read=()=>callback(Object.entries(JSON.parse(localStorage.getItem(CHARKEY)||"{}")).map(([id,c])=>({...c,id})));read();const timer=setInterval(read,1000);return ()=>clearInterval(timer);
 }
