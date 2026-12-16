@@ -18,7 +18,7 @@ async function connect(){
   return {db,api};
 }
 export async function addObject(object){
-  const item={kind:object.kind, name:String(object.name||"Guest").slice(0,24),color:object.color||"#b4c48c",x:object.x,z:object.z,createdAt:Date.now()};
+  const item={kind:object.kind, name:String(object.name||"Guest").slice(0,24),color:object.color||"#b4c48c",x:object.x,z:object.z,createdAt:Date.now(),detail:object.detail||'#765946',variant:object.variant||0,art:object.art||''};
   if(hasFirebase){const {db,api}=await setup();await api.push(api.ref(db,`rooms/${ROOM}/objects`),item);}
   else {const items=JSON.parse(localStorage.getItem(KEY)||"[]");items.push({...item,id:crypto.randomUUID()});localStorage.setItem(KEY,JSON.stringify(items));}
 }
