@@ -1,4 +1,4 @@
-import {derive,opportunities,catalog} from "./terrain.js";
+import {derive,opportunities,catalog} from "./terrain.js?v=edge-1";
 import {addObject,hasFirebase,listenObjects,joinCharacter} from "./sync.js";
 const colors=["#84966f","#526e59","#b5a17d","#846b50","#a87359","#819da4","#687b8e","#ddd3ba"];
 let selected=colors[0],joined=false;
