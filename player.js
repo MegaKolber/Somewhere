@@ -1,4 +1,4 @@
-import {derive,opportunities,catalog,rotatingOffers,powerBalance} from "./terrain.js?v=layout1";
+import {derive,opportunities,catalog,rotatingOffers,powerBalance} from "./terrain.js?v=transport2";
 import {addObject,hasFirebase,listenObjects,joinCharacter} from "./sync.js";
 const colors=["#84966f","#526e59","#b5a17d","#846b50","#a87359","#819da4","#687b8e","#ddd3ba"];
 let selected=colors[0],joined=false;
