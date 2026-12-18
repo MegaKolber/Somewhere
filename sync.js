@@ -19,8 +19,8 @@ async function connect(){
 }
 export async function addObject(object){
   const item={kind:object.kind, name:String(object.name||"Guest").slice(0,24),color:object.color||"#b4c48c",x:object.x,z:object.z,createdAt:Date.now(),detail:object.detail||'#765946',variant:object.variant||0,art:object.art||''};
-  if(hasFirebase){const {db,api}=await setup();await api.push(api.ref(db,`rooms/${ROOM}/objects`),item);}
-  else {const items=JSON.parse(localStorage.getItem(KEY)||"[]");items.push({...item,id:crypto.randomUUID()});localStorage.setItem(KEY,JSON.stringify(items));}
+  if(hasFirebase){const {db,api}=await setup();const ref=await api.push(api.ref(db,`rooms/${ROOM}/objects`),item);return ref.key;}
+  else {const items=JSON.parse(localStorage.getItem(KEY)||"[]");const id=crypto.randomUUID();items.push({...item,id});localStorage.setItem(KEY,JSON.stringify(items));return id;}
 }
 export async function listenObjects(callback){
   if(hasFirebase){const {db,api}=await setup();return api.onValue(api.ref(db,`rooms/${ROOM}/objects`),snap=>{const val=snap.val()||{};callback(Object.entries(val).map(([id,o])=>({...o,id})));});}
