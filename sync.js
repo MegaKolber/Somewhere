@@ -38,3 +38,5 @@ export async function listenCharacters(callback){
  if(hasFirebase){const {db,api}=await setup();return api.onValue(api.ref(db,`rooms/${ROOM}/characters`),snap=>callback(Object.entries(snap.val()||{}).map(([id,c])=>({...c,id}))),e=>console.warn(e));}
  const read=()=>callback(Object.entries(JSON.parse(localStorage.getItem(CHARKEY)||"{}")).map(([id,c])=>({...c,id})));read();const timer=setInterval(read,1000);return ()=>clearInterval(timer);
 }
+
+export async function currentFolkId(){if(hasFirebase){await setup();return auth.currentUser.uid;}return localStorage.getItem(CHARKEY+"_id");}
